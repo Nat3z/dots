@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/hypr-caffeinate.pid"
+why="Hyprland caffeine mode"
+
+if [[ -f "$pidfile" ]]; then
+  pid="$(cat "$pidfile" 2>/dev/null || true)"
+  if [[ -n "${pid:-}" ]] && kill -0 "$pid" 2>/dev/null; then
+    kill "$pid" 2>/dev/null || true
+    rm -f "$pidfile"
+    notify-send "Caffeine off" "System will follow normal idle/sleep settings" -i system-suspend 2>/dev/null || true
+    exit 0
+  fi
+  rm -f "$pidfile"
+fi
+
+systemd-inhibit --what=idle:sleep --why="$why" --mode=block sleep infinity &
+echo "$!" > "$pidfile"
+notify-send "Caffeine on" "Idle, lock, DPMS, and sleep are inhibited" -i caffeine 2>/dev/null || true

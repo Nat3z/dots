@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpapers
+Comment=Change the desktop wallpaper
+Exec=@HOME@/.config/wallpapers-app/wallpapers.py
+Icon=preferences-desktop-wallpaper
+Categories=Settings;DesktopSettings;
+Keywords=wallpaper;background;desktop;image;theme;
+StartupWMClass=local.wallpapers

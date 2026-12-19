@@ -1,0 +1,138 @@
+/* App launcher / window switcher (Catppuccin Mocha). Wallpaper panel images live in ./images/ */
+configuration { icon-theme: "Tela-circle-blue"; }
+* {
+    main-fg:        rgba ( 205, 214, 244, 100 % );
+    select-fg:      rgba ( 30, 30, 46, 100 % );
+    main-bg:        rgba ( 30, 30, 46, 90 % );
+    main-ex:        rgba ( 180, 190, 254, 80 % );
+    select-bg:      rgba ( 137, 180, 250, 100 % );
+    main-br:        rgba ( 137, 180, 250, 80 % );
+    border-color:   transparent;
+    separatorcolor: transparent;
+    font:           "JetBrainsMono Nerd Font 10";
+}
+window {
+    enabled:          true;
+    transparency:     "real";
+    padding:          0.0000em ;
+    fullscreen:       false;
+    cursor:           "default";
+    background-color: var(main-bg);
+    width:            63.0000em ;
+    border-color:     var(main-br);
+    height:           33.0000em ;
+    spacing:          0.0000em ;
+    border:           2px ;
+    border-radius:    30px ;
+}
+mainbox {
+    padding:          0.0000em ;
+    enabled:          true;
+    background-color: transparent;
+    orientation:      horizontal;
+    spacing:          0.0000em ;
+    children:         [ "dummywall","listbox" ];
+}
+dummywall {
+    padding:          0.0000em ;
+    width:            37.0000em ;
+    orientation:      horizontal;
+    background-image: url("~/.config/rofi/images/wall.thmb.png", height);
+    children:         [ "mode-switcher","inputbar" ];
+    background-color: transparent;
+    expand:           false;
+    spacing:          0.0000em ;
+}
+mode-switcher {
+    orientation:      vertical;
+    enabled:          true;
+    background-color: transparent;
+    width:            3.8000em ;
+    spacing:          1.2000em ;
+    padding:          9.2000em 0.5000em ;
+    background-image: url("~/.config/rofi/images/wall.blur.png", height);
+}
+button {
+    background-color: var(main-bg);
+    cursor:           pointer;
+    border-radius:    2.0000em ;
+    text-color:       var(main-fg);
+}
+button selected {
+    background-color: var(main-fg);
+    text-color:       var(main-bg);
+}
+inputbar {
+    enabled:          true;
+    background-color: transparent;
+    children:         [ "entry" ];
+}
+entry {
+    enabled: false;
+}
+listbox {
+    padding:          2.0000em ;
+    background-color: transparent;
+    spacing:          0.0000em ;
+    children:         [ "dummy","listview","dummy" ];
+}
+listview {
+    fixed-columns:    true;
+    layout:           vertical;
+    padding:          0.0000em ;
+    spacing:          0.0000em ;
+    background-color: transparent;
+    expand:           false;
+    cycle:            true;
+    cursor:           "default";
+    fixed-height:     true;
+    enabled:          true;
+    lines:            8;
+    scrollbar:        false;
+    reverse:          false;
+    columns:          1;
+    text-color:       var(main-fg);
+    dynamic:          true;
+}
+dummy {
+    background-color: transparent;
+}
+element {
+    padding:          0.4000em 0.4000em 0.4000em 1.5000em ;
+    enabled:          true;
+    cursor:           pointer;
+    background-color: transparent;
+    spacing:          0.8000em ;
+    text-color:       var(main-fg);
+    border-radius:    20px ;
+}
+element selected.normal {
+    background-color: var(select-bg);
+    text-color:       var(select-fg);
+}
+element-icon {
+    size:             2.8000em ;
+    cursor:           inherit;
+    background-color: transparent;
+    text-color:       inherit;
+}
+element-text {
+    background-color: transparent;
+    vertical-align:   0.50;
+    cursor:           inherit;
+    horizontal-align: 0.00;
+    text-color:       inherit;
+}
+error-message {
+    background-color: var(main-bg);
+    text-transform:   capitalize ;
+    text-color:       var(main-fg);
+    children:         [ "textbox" ];
+}
+textbox {
+    background-color: inherit;
+    vertical-align:   0.50;
+    horizontal-align: 0.50;
+    text-color:       inherit;
+}
+

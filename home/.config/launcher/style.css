@@ -1,0 +1,116 @@
+/* Application menu. Colours follow the wallpaper, like waybar: ~/.config/theme */
+@import "../theme/colors.css";
+@define-color bg      alpha(@base, 0.985);
+
+window.launcher { background: transparent; color: @text; }
+.launcher * { font-family: "Inter", "JetBrainsMono Nerd Font"; font-size: 13px; }
+
+/* Flush with the bar above and the screen edge; only the free corner is round */
+.panel {
+    background: @bg;
+    border: 1px solid alpha(@accent, 0.25);
+    border-top: none;
+    border-left: none;
+    border-radius: 0 0 16px 0;
+}
+.middle { min-width: 690px; min-height: 500px; }
+
+/* Search */
+.search {
+    margin: 12px;
+    padding: 0 12px;
+    min-height: 40px;
+    background: @surface;
+    color: @text;
+    caret-color: @accent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    outline: none;
+    box-shadow: none;
+}
+.search:focus-within { border-color: @accent; }
+.search text { font-size: 14px; }
+.search text placeholder { color: @dim; }
+.search image { color: @dim; margin: 0 8px 0 0; }
+.search image.right { margin: 0 0 0 8px; }
+.search image.right:hover { color: @text; }
+
+/* Categories */
+.categories { min-width: 164px; padding: 0 4px 8px 12px; }
+.tab {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 2px;
+    color: @text;
+}
+.tab box { border-spacing: 10px; }
+.tab label { font-weight: normal; }
+.tab:hover { background: alpha(@surface, 0.7); }
+.tab.active { background: alpha(@accent, 0.18); }
+.tab.active label { color: @accent; font-weight: 600; }
+
+/* Apps */
+.content { padding: 0 12px 12px 8px; }
+.title { color: @dim; font-size: 11px; font-weight: 600; margin: 6px 8px; }
+.note { color: @dim; }
+.item { border-radius: 10px; }
+.item.selected { background: alpha(@accent, 0.18); }
+.item:active { background: alpha(@accent, 0.32); }
+.row { padding: 6px 10px; border-spacing: 12px; }
+.row > image:last-child { color: @accent; }
+.name { color: @text; }
+.about { color: @dim; font-size: 11px; }
+.tiles { border-spacing: 4px; margin-bottom: 6px; }
+.tile { padding: 12px 2px 10px 2px; border-spacing: 8px; }
+.tile .name { font-size: 12px; }
+.tile.dragged { opacity: 0.35; }
+.tile.drop-before { box-shadow: inset 3px 0 0 0 @accent; }
+.tile.drop-after { box-shadow: inset -3px 0 0 0 @accent; }
+.tile:drop(active) { outline: none; }
+
+/* User and power */
+.footer {
+    background: alpha(@mantle, 0.55);
+    border-top: 1px solid alpha(@accent, 0.12);
+    border-radius: 0 0 15px 0;
+    padding: 8px 12px;
+}
+.avatar { border-radius: 99px; }
+.user { margin-left: 10px; font-weight: 600; }
+.power {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 2px;
+    color: @text;
+}
+.power box { border-spacing: 6px; margin: 0 7px; }
+.power:hover { background: @surface; }
+.power.armed { background: @bad; }
+.power.armed image, .power.armed label { color: @base; font-weight: 600; }
+
+/* Right-click menu */
+popover.context > contents {
+    background: @mantle;
+    border: 1px solid @overlay;
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: none;
+}
+popover.context button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-width: 150px;
+}
+popover.context button label { color: @text; font-weight: normal; }
+popover.context button:hover, popover.context button:focus { background: alpha(@accent, 0.18); }
+popover.context separator { background: @surface; margin: 4px 6px; min-height: 1px; }
